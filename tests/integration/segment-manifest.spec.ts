@@ -72,6 +72,7 @@ test('Dev startup clears cache marker', async () => {
 });
 
 test('Rendering / writes only root manifest', async ({request}) => {
+  await fs.rm(rootManifestPath, {force: true});
   await fs.rm(testManifestPath, {force: true});
 
   const response = await request.get('/');
@@ -85,16 +86,18 @@ test('Rendering / writes only root manifest', async ({request}) => {
   expect(await fileExists(testManifestPath)).toBe(false);
 });
 
-test('Rendering /test writes both manifests', async ({request}) => {
+test('Rendering /test writes only nested manifest', async ({request}) => {
+  await fs.rm(rootManifestPath, {force: true});
   await fs.rm(testManifestPath, {force: true});
 
   const response = await request.get('/test');
   expect(response.ok()).toBe(true);
   await response.text();
 
-  const rootManifest = await waitForManifest(rootManifestPath);
   const nestedManifest = await waitForManifest(testManifestPath);
 
-  expect(rootManifest.segment).toBe('src/app');
   expect(nestedManifest.segment).toBe('src/app/test');
+
+  await delay(200);
+  expect(await fileExists(rootManifestPath)).toBe(false);
 });

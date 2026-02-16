@@ -23,6 +23,13 @@ const nextConfig: NextConfig = {
             loader: './segment-loader.ts'
           }
         ]
+      },
+      '**/page.tsx': {
+        loaders: [
+          {
+            loader: './segment-loader.ts'
+          }
+        ]
       }
     }
   }
