@@ -1,13 +1,10 @@
-import Link from 'next/link';
+import Navigation from './Navigation';
 
 export default function RootLayout({children}: LayoutProps<'/'>) {
   return (
     <html lang="en">
       <body>
-        <nav>
-          <Link href="/">Home</Link>
-          <Link href="/test">Test</Link>
-        </nav>
+        <Navigation />
         {children}
       </body>
     </html>

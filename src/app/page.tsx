@@ -1,7 +1,9 @@
+import NextIntlClientProvider from '@/components/NextIntlClientProvider';
+
 export default function Home() {
   return (
-    <main>
-      <div>Hello world!</div>
-    </main>
+    <NextIntlClientProvider>
+      <Home />
+    </NextIntlClientProvider>
   );
 }
